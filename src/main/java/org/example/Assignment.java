@@ -22,7 +22,7 @@ public class Assignment {
      * creates an assignment with an automatically generated id and an empty list of scores
      *
      * @param assignmentName the name of the assignment
-     * @param weight the weight of the assignment in the course (out of 100)
+     * @param weight         the weight of the assignment in the course (out of 100)
      */
     public Assignment(String assignmentName, double weight) {
         this.assignmentId = String.format("A%02d", nextId);

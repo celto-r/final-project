@@ -44,12 +44,12 @@ public class Address {
 
         for (int i = 0; i < 6; i++) {
             if (i % 2 == 0) {
-                String chosen = code.substring(i, i+1);
+                String chosen = code.substring(i, i + 1);
                 if (!letters.contains(chosen)) {
                     return false;
                 }
             } else {
-                String chosen = code.substring(i, i+1);
+                String chosen = code.substring(i, i + 1);
                 if (!digits.contains(chosen)) {
                     return false;
                 }
@@ -63,13 +63,13 @@ public class Address {
      * all fields are set and the postal code is stored in uppercase,
      * otherwise all fields are set to null
      *
-     * @param streetNo the street number
-     * @param street the street name
-     * @param city the city
-     * @param province the province
+     * @param streetNo   the street number
+     * @param street     the street name
+     * @param city       the city
+     * @param province   the province
      * @param postalCode the postal code
      */
-    public Address (int streetNo, String street, String city, Province province, String postalCode) {
+    public Address(int streetNo, String street, String city, Province province, String postalCode) {
         if (!isPostalCodeValid(postalCode)) {
             this.street = null;
             this.city = null;
@@ -90,7 +90,7 @@ public class Address {
      *
      * @param postalCode the new postal code
      */
-    public void setPostalCode (String postalCode) {
+    public void setPostalCode(String postalCode) {
         if (isPostalCodeValid(postalCode)) {
             this.postalCode = postalCode.toUpperCase();
         }

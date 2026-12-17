@@ -31,7 +31,7 @@ public class Course {
      * the name is stored in title case
      *
      * @param courseName the name of the course
-     * @param credits the number of credits
+     * @param credits    the number of credits
      * @param department the department of the course
      */
     public Course(String courseName, double credits, Department department) {
@@ -93,7 +93,7 @@ public class Course {
      * adds a new assignment to the course, with a null score for every registered student
      *
      * @param assignmentName the name of the assignment
-     * @param weight the weight of the assignment
+     * @param weight         the weight of the assignment
      * @return always true
      */
     public boolean addAssignment(String assignmentName, double weight) {
@@ -121,7 +121,29 @@ public class Course {
      * assignment and the final score of each student
      */
     public void displayScores() {
-        // to do later
+        System.out.printf("Course: %s(%s)%n", courseName, courseId);
+
+        System.out.printf("%-25s", "");
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15s", assignment.getAssignmentName());
+        }
+        System.out.printf("%15s%n", "Final Score");
+
+        int[] finalScores = calcStudentsAverage();
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            System.out.printf("%-25s", registeredStudents.get(i).getStudentName());
+            for (Assignment assignment : assignments) {
+                Integer score = assignment.getScores().get(i);
+                System.out.printf("%15s", score == null ? "-" : score);
+            }
+            System.out.printf("%15d%n", finalScores[i]);
+        }
+
+        System.out.printf("%-25s", "Average");
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15d", Math.round(assignment.calcAssignmentAvg()));
+        }
+        System.out.println();
     }
 
     /**
