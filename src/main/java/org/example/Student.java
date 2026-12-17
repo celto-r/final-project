@@ -124,7 +124,7 @@ public class Student {
     public String toString() {
         String courses = "";
         for (Course course : registeredCourses) {
-           // courses += course.toSimplifiedString() + " "; (temporarily disable d so it doesnt highlight in red)
+            courses += course.toSimplifiedString() + " ";
         }
         return "Student{" +
                 "studentId='" + studentId + '\'' +
